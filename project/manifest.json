@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "YouTube Channel Blocker",
+  "version": "1.0.0",
+  "description": "Block specific YouTube channels from appearing in your feed",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-channel-blocker@example.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "description": "This extension only stores your list of blocked YouTube channels locally in your browser. No data is collected or transmitted to external servers.",
+        "required": ["none"],
+        "optional": [],
+        "collects_browsing_data": false
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Channel Blocker"
+  },
+  "icons": {
+    "16": "Icon/Extension_Image_16.png",
+    "48": "Icon/Extension_Image_48.png",
+    "128": "Icon/Extension_Image_128.png"
+  }
+}
